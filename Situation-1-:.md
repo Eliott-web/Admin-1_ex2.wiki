@@ -1,6 +1,6 @@
 # < Titre du travail >
-- Auteur(s) :
-- Date :
+- Auteur(s) : Eliott Sauvenière
+- Date : 22/11/2025
 - Usage des IAGs :
 
 *Note : Si vous utilisez une IAG pour autre chose que la correction orthographique ou la formulation (ex : rédaction, aide à la résolution de problème,...), vous devez insérer à la fin de votre rapport un compte-rendu de cet usage (ex : prompts + réponses).*
@@ -9,53 +9,69 @@
 
 ## 1. Bug Report
 
-Un bug report permet à l’utilisateur de documenter un problème afin que ceux qui s’occuperont de le résoudre disposent de suffisamment d’informations pour pouvoir reproduire le bug dans leur propre environnement de test.
+### Description du problème
 
-Il doit donc contenir les informations suivantes :
+Dans le réseau interne **192.168.0.0/24**, les deux PC clients obtiennent correctement une adresse IP via DHCP et peuvent atteindre Internet par adresse IP (testé via **ping 8.8.8.8**).
+Cependant, ils ne parviennent pas à résoudre des noms de domaine, ce qui indique un dysfonctionnement du serveur DNS ou de sa configuration.
 
-- Description du système sur lequel le bug s’est produit (quel OS dans quelle version, quel logiciel dans quelle version, etc.).
-- Les circonstances dans lesquelles le bug s’est produit (quelles étapes pour arriver au bug ? Quels inputs ?)
-- Le bug observé : description du résultat obtenu par rapport au résultat normalement attendu.
+### Étapes suivies
+
+#### 1. Vérification de l’adresse IP sur les deux PC :
+>  ip a
+* les 2 PC possèdent bien une adresse IP valide
+
+#### 2. Test de connectivité internet via une adresse IP :
+> ping 8.8.8.8
+* On a un retour qui nous montre bine que la connection internet fonctionne
+
+#### 3. Test de la résolution DNS :
+> ping www.google.com
+* On a le message: "_Temporary failure in name resolution_"
+
+### Résultat observé
+L'accès internet fonctionne mais nous avons un problème avec la résolution DNS
+
+### Résultat attendu 
+Les PC devraient pouvoir ping des nom de domaine comme www.google.com
+
+### Capture d'écran
+<img width="1918" height="913" alt="Capture d&#39;écran 2025-11-22 091309" src="https://github.com/user-attachments/assets/e759d422-42d0-4947-9343-066c291ce6bb" />
 
 ---
 
 ## 2. Collecte des symptômes
 
-Après la description du bug vient la phase d’enquête. Vous devez récolter un maximum d’indices pour faire la lumière sur le problème rencontré. Pour cela, à vous d’utiliser les bons outils !
+### Outils utilisés et résultats 
+#### a) _ip a_
+* l'objectifs de cette commande est de vérifier si les 2 PC on bien une adresse IP
+* Output attendu :
+> 192.168.0.x/24
 
-Dans ce rapport, pour chaque outil utilisé :
+* Output obtenu :
+> PC atelier: 192.168.0.10/24<br>
+> PC direction: 192.168.0.11/24
 
-- Nommez-le
-- Indiquez sur quelle machine (ou lien) vous l’utilisez, et avec quels paramètres
-- Indiquez quel serait le résultat que vous obtiendriez en situation normale (= output attendu)
-- Donnez l’output obtenu (screenshot ou output textuel selon les circonstances)
-- Indiquez ce que vous déduisez de cet output (comparaison output attendu/output obtenu + analyse)
+#### b) ping 8.8.8.8
+* Utiliter pour vérifier la connection internet interne
+* Donc on comprend directement que je n'ai aucun problème avec le routage
 
-### Liste des outils :
+#### c) ping www.google.com
+* Utiliser pour vérifier si le serveur DNS fonctionne
+* Je reçois une réponse négative : 
+> Temporary failure in name resolution
 
-Dans le cadre de ce cours, vous devez autant que possible utiliser systématiquement :
+#### d) je vérifie le fichier named.conf
+* Vérifier le contenu du fichier
+### Capture d'écran :
+<img width="1113" height="778" alt="Capture d&#39;écran 2025-11-22 102626" src="https://github.com/user-attachments/assets/256cec85-c1c7-42c7-add6-f70fcc372bcd" />
 
-- Wireshark
-- netstat
-- les logs du/des services concernés
-
-Selon les cas, vous pourriez aussi utiliser :
-
-- ping
-- traceroute
-- ip a
-- dig / nslookup
-- affichage de fichiers systèmes
-- nmap
-- …
-
-*Nota : Au stade actuel, vous ne devez toujours pas aller examiner les fichiers de configuration. Ce sont vos déductions qui vous indiqueront où regarder dans les configs.*
+#### e) Vérifier avec Wireshark :
+* Objectif : l'utiliser pour voir les requêtes DNS
+* J'ai pu remarqué que je n'avais aucun retour du serveur DNS
 
 ---
 
 ## 3. Identification et description du problème
-
-Sur base des indices, vous devriez à présent comprendre le problème.
 
 1. Décrivez et expliquez, sur base d’une synthèse des indices récoltés et des conclusions que vous en avez tiré, une hypothèse expliquant le bug observé.  
    Il doit y avoir un lien clair entre les indices et l’hypothèse.
