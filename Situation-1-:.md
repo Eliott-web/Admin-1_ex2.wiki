@@ -1,4 +1,3 @@
-# < Titre du travail >
 - Auteur(s) : Eliott Sauvenière
 - Date : 22/11/2025
 - Usage des IAGs :
