@@ -75,13 +75,22 @@ Les PC devraient pouvoir ping des nom de domaine comme www.google.com
 1. Décrivez et expliquez, sur base d’une synthèse des indices récoltés et des conclusions que vous en avez tiré, une hypothèse expliquant le bug observé.  
    Il doit y avoir un lien clair entre les indices et l’hypothèse.
 
-   *Exemple fictif :*  
-   - Bug : disparition du chocolat  
-   - Indice : mon fils a du chocolat sur le visage  
-   - Hypothèse : il l’a mangé
+### Résumé des symptômes :
+* L'IP des PC sont correcte
+* L'internet est accèsible
+* Échec de la résolutions DNS
 
 2. Votre hypothèse devrait vous indiquer une erreur probable dans les configurations.  
    Allez à présent vérifier dans les fichiers de configuration si elle est correcte.
+
+### Hypothèse :
+* Le serveur DNS ne fournis pas de réponses au PC
+* Donc les PC ne peuvent pas joindre Google sans le resolveur DNS
+
+### Ouverture du fichier named.conf :
+* Je remarque que l'adresse IP qui est autorisé n'est pas la bonne
+### Capture d'écran :
+<img width="1113" height="778" alt="Capture d&#39;écran 2025-11-22 102626" src="https://github.com/user-attachments/assets/56e6649e-9a6d-4db5-8ece-9d93dd6d92c5" />
 
 ---
 
@@ -89,8 +98,12 @@ Les PC devraient pouvoir ping des nom de domaine comme www.google.com
 
 Une fois le problème identifié, il faut le corriger.
 
-- Expliquez les changements effectués pour rétablir l’état attendu du système.
-- Validez votre résolution :
-  - donnez les commandes à utiliser pour prouver que le bug est résolu.
-  - montrez une preuve (screenshot) que c’est bien le cas.
+* Il faudrait changer l'adresse IP autorisé 
+### Capture d'écran :
+<img width="817" height="581" alt="Capture d&#39;écran 2025-11-22 103734" src="https://github.com/user-attachments/assets/75cc55cd-e374-4814-87fe-8fbd8737df45" />
+
+* Après modification je réessaye de ping Google
+### Capture d'écran :
+<img width="819" height="583" alt="Capture d&#39;écran 2025-11-22 103756" src="https://github.com/user-attachments/assets/d818e73f-4e84-4647-b77a-ff9a0034c2d5" />
+
 
