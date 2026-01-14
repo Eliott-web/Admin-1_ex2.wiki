@@ -21,17 +21,17 @@ Cependant, ils ne parviennent pas à résoudre des noms de domaine, ce qui indiq
 
 #### 2. Test de connectivité internet via une adresse IP :
 > ping 8.8.8.8
-* On a un retour qui nous montre bine que la connection internet fonctionne
+* On a un retour qui nous montre bien que la connexion internet fonctionne
 
 #### 3. Test de la résolution DNS :
 > ping www.google.com
-* On a le message: "_Temporary failure in name resolution_"
+* On a le message : "_Temporary failure in name resolution_"
 
 ### Résultat observé
 L'accès internet fonctionne mais nous avons un problème avec la résolution DNS
 
 ### Résultat attendu 
-Les PC devraient pouvoir ping des nom de domaine comme www.google.com
+Les PC devraient pouvoir ping des noms de domaine comme www.google.com
 
 ### Capture d'écran
 <img width="1200" height="913" alt="Capture d&#39;écran 2025-11-22 091309" src="https://github.com/user-attachments/assets/e759d422-42d0-4947-9343-066c291ce6bb" />
@@ -42,7 +42,7 @@ Les PC devraient pouvoir ping des nom de domaine comme www.google.com
 
 ### Outils utilisés et résultats 
 #### a) _ip a_
-* l'objectifs de cette commande est de vérifier si les 2 PC on bien une adresse IP
+* l'objectif de cette commande est de vérifier si les 2 PC ont bien une adresse IP
 * Output attendu :
 > 192.168.0.x/24
 
@@ -51,7 +51,7 @@ Les PC devraient pouvoir ping des nom de domaine comme www.google.com
 > PC direction: 192.168.0.11/24
 
 #### b) ping 8.8.8.8
-* Utiliter pour vérifier la connection internet interne
+* Utiliser pour vérifier la connexion internet interne
 * Donc on comprend directement que je n'ai aucun problème avec le routage
 
 #### c) ping www.google.com
@@ -59,14 +59,31 @@ Les PC devraient pouvoir ping des nom de domaine comme www.google.com
 * Je reçois une réponse négative : 
 > Temporary failure in name resolution
 
-#### d) je vérifie le fichier named.conf
-* Vérifier le contenu du fichier
-### Capture d'écran :
-<img width="1113" height="778" alt="Capture d&#39;écran 2025-11-22 102626" src="https://github.com/user-attachments/assets/256cec85-c1c7-42c7-add6-f70fcc372bcd" />
-
-#### e) Vérifier avec Wireshark :
+#### d) Vérifier avec Wireshark :
 * Objectif : l'utiliser pour voir les requêtes DNS
-* J'ai pu remarqué que je n'avais aucun retour du serveur DNS
+* J’ai remarqué que j’ai eu un retour négatif du serveur DNS à la ligne 5 lorsque j’essaie de joindre `www.google.com`
+
+### Capture d'écran :
+<img width="1243" height="804" alt="Capture d&#39;écran 2026-01-14 094126" src="https://github.com/user-attachments/assets/8fd0ce58-0246-4474-96a4-4dd910a5a22f" />
+
+#### e) Vérification des processus en cours :
+
+```/ # ps -A
+PID   USER     COMMAND
+    1 root     /bin/bash
+  559 root     /gns3/bin/busybox sh -c while true; do TERM=vt100 /gns3/bin/busy
+  565 root     /gns3/bin/busybox sh
+  567 root     named -g
+  576 root     {ps} /gns3/bin/busybox sh
+```
+On remarque que le `named -g` est bien allumé.
+
+#### f) Vérification des logs du RESOLVER :
+```14-Jan-2026 08:40:32.468 client @0x72ca301b0b98 192.168.0.11#39786 (www.google.com.woodytoys.lab): query (cache) 'www.google.com.woodytoys.lab/AAAA/IN' denied (allow-query-cache did not match)```
+
+Quand nous allons consulter les logs, on peut remarquer que nous avons un problème avec le allow-query. Ce qui empêche une réponse positive du `RESOLVER`
+
+<img width="1013" height="585" alt="Capture d&#39;écran 2026-01-14 094158" src="https://github.com/user-attachments/assets/22933970-b2d6-4040-9ddd-b440147a7a4e" />
 
 ---
 
@@ -76,19 +93,19 @@ Les PC devraient pouvoir ping des nom de domaine comme www.google.com
    Il doit y avoir un lien clair entre les indices et l’hypothèse.
 
 ### Résumé des symptômes :
-* L'IP des PC sont correcte
-* L'internet est accèsible
-* Échec de la résolutions DNS
+* L'IP des PC est correcte
+* L'internet est accessible
+* Échec des résolutions DNS
 
 2. Votre hypothèse devrait vous indiquer une erreur probable dans les configurations.  
    Allez à présent vérifier dans les fichiers de configuration si elle est correcte.
 
 ### Hypothèse :
-* Le serveur DNS ne fournis pas de réponses au PC
-* Donc les PC ne peuvent pas joindre Google sans le resolveur DNS
+* Le serveur DNS ne fournit pas de réponses au PC
+* Donc les PC ne peuvent pas joindre Google sans le `RESOLVER` DNS
 
 ### Ouverture du fichier named.conf :
-* Je remarque que l'adresse IP qui est autorisé n'est pas la bonne
+* Je remarque que l'adresse IP qui est autorisée n'est pas la bonne
 ### Capture d'écran :
 <img width="1113" height="778" alt="Capture d&#39;écran 2025-11-22 102626" src="https://github.com/user-attachments/assets/56e6649e-9a6d-4db5-8ece-9d93dd6d92c5" />
 
@@ -98,11 +115,11 @@ Les PC devraient pouvoir ping des nom de domaine comme www.google.com
 
 Une fois le problème identifié, il faut le corriger.
 
-* Il faudrait changer l'adresse IP autorisé 
+* Il faudrait changer l'adresse IP autorisée 
 ### Capture d'écran :
 <img width="817" height="581" alt="Capture d&#39;écran 2025-11-22 103734" src="https://github.com/user-attachments/assets/75cc55cd-e374-4814-87fe-8fbd8737df45" />
 
-* Après modification je réessaye de ping Google
+* Après modification je réessaie de ping Google
 ### Capture d'écran :
 <img width="819" height="583" alt="Capture d&#39;écran 2025-11-22 103756" src="https://github.com/user-attachments/assets/d818e73f-4e84-4647-b77a-ff9a0034c2d5" />
 
