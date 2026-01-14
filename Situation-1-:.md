@@ -34,7 +34,7 @@ L'accès internet fonctionne mais nous avons un problème avec la résolution DN
 Les PC devraient pouvoir ping des nom de domaine comme www.google.com
 
 ### Capture d'écran
-<img width="1918" height="913" alt="Capture d&#39;écran 2025-11-22 091309" src="https://github.com/user-attachments/assets/e759d422-42d0-4947-9343-066c291ce6bb" />
+<img width="1200" height="913" alt="Capture d&#39;écran 2025-11-22 091309" src="https://github.com/user-attachments/assets/e759d422-42d0-4947-9343-066c291ce6bb" />
 
 ---
 
